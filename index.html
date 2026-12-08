@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Diwakar Munagapati | AI & Systems</title>
+    <meta name="description" content="Diwakar Munagapati: final-year B.Tech CSE student, full-stack developer and ML engineer. UAV trajectory prediction (SVF-LSTM), RAG pipelines, Node.js and React projects.">
+    <meta property="og:title" content="Diwakar Munagapati | AI & Systems">
+    <meta property="og:description" content="Full-stack developer and ML engineer. SVF-LSTM research, RAG pipelines, inventory-sync and placement systems.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#020617">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Space Grotesk', sans-serif; cursor: crosshair; }
-        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        html, body { height: 100%; }
+        body { font-family: 'Space Grotesk', sans-serif; }
+        @media (hover: hover) and (pointer: fine) { body { cursor: crosshair; } }
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
         .window-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
         .terminal-font { font-family: 'Fira Code', monospace; }
         #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; background: #020617; }
@@ -22,222 +29,312 @@
         }
         .status-dot { animation: pulse-cyan 2s infinite; }
         #band-modal { display: none; }
-        .media-glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(25px); border: 1px solid rgba(56, 189, 248, 0.4); }
+        .media-glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(56, 189, 248, 0.4); }
+        .tag { font-size: 9px; padding: 4px 8px; background: rgba(255,255,255,0.05); border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); text-transform: uppercase; }
+        .bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+        .bnav.active { color: #38bdf8; background: rgba(255,255,255,0.08); }
+        #term-in { font-size: 16px; } /* prevents iOS zoom on focus */
+        @media (min-width: 640px) { #term-in { font-size: 14px; } }
+        .tab-content { animation: fade .25s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-200 overflow-hidden h-screen">
+<body class="bg-slate-950 text-slate-200 overflow-hidden">
 
     <canvas id="bg-canvas"></canvas>
 
-    <nav class="h-10 glass flex items-center justify-between px-6 text-xs font-medium z-50 relative">
-        <div class="flex items-center gap-4">
-            <span class="font-bold text-sky-400">DIWAKAR_OS v1.0</span>
-            <span class="text-slate-500">|</span>
-            <span class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-sky-400 rounded-full status-dot"></div>
-                System: Active
+    <div class="h-dvh flex flex-col" style="height:100dvh">
+
+    <!-- Top bar -->
+    <nav class="min-h-10 glass flex items-center justify-between gap-3 px-3 sm:px-6 py-2 text-xs font-medium z-50 relative shrink-0" style="padding-top: max(0.5rem, env(safe-area-inset-top, 0px));">
+        <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+            <span class="font-bold text-sky-400 whitespace-nowrap">DIWAKAR_OS<span class="hidden sm:inline"> v1.1</span></span>
+            <span class="text-slate-500 hidden sm:inline">|</span>
+            <span class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 bg-sky-400 rounded-full status-dot shrink-0"></span>
+                <span class="truncate"><span class="hidden sm:inline">Currently: </span>ML Intern @ FlyRank AI</span>
             </span>
         </div>
-        <div id="clock" class="opacity-70">00:00:00</div>
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <a href="mailto:munagapati.diwakar2005@gmail.com" class="hover:text-sky-400 transition" aria-label="Email">✉<span class="hidden md:inline"> Email</span></a>
+            <a href="tel:+919420406588" class="hover:text-sky-400 transition hidden sm:inline">📞<span class="hidden md:inline"> Call</span></a>
+            <a href="https://linkedin.com/in/diwakar-munagapati" target="_blank" rel="noopener" class="hover:text-sky-400 transition">in<span class="hidden md:inline"> LinkedIn</span></a>
+            <a href="https://github.com/Diwakar-Munagapati" target="_blank" rel="noopener" class="hover:text-sky-400 transition">GH<span class="hidden md:inline"> GitHub</span></a>
+            <a href="Diwakar_Munagapati_Resume_v5.pdf" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-sky-500/20 text-sky-400 font-bold hover:bg-sky-500/30 transition">Resume</a>
+            <div id="clock" class="opacity-70 hidden lg:block">00:00:00</div>
+        </div>
     </nav>
 
-    <main class="p-8 h-[calc(100vh-2.5rem)] relative">
-        <div class="glass w-full max-w-5xl h-full mx-auto rounded-xl flex flex-col overflow-hidden window-shadow border border-white/20">
-            <div class="h-12 bg-white/5 border-bottom border-white/10 flex items-center px-4 justify-between">
+    <main class="flex-1 min-h-0 p-0 sm:p-6 lg:p-8 relative">
+        <div class="glass w-full max-w-5xl h-full mx-auto sm:rounded-xl flex flex-col overflow-hidden window-shadow sm:border sm:border-white/20">
+            <div class="h-10 sm:h-12 bg-white/5 border-b border-white/10 flex items-center px-4 justify-between shrink-0">
                 <div class="flex gap-2">
-                    <div class="btn-close"></div>
-                    <div class="btn-min"></div>
-                    <div class="btn-max"></div>
+                    <div class="btn-close"></div><div class="btn-min"></div><div class="btn-max"></div>
                 </div>
-                <div class="text-sm font-mono opacity-50">/users/diwakar/home</div>
-                <div class="w-12"></div>
+                <div class="text-xs sm:text-sm font-mono opacity-50 truncate">/users/diwakar/home</div>
+                <div class="w-12 hidden sm:block"></div>
             </div>
 
-            <div class="flex flex-1 overflow-hidden">
-                <aside class="w-20 lg:w-64 border-r border-white/5 bg-black/20 flex flex-col items-center lg:items-start p-4 gap-6">
-                    <img src="https://github.com/Diwakar-Munagapati.png" class="w-16 h-16 rounded-full border-2 border-sky-500 p-1 mb-4 hidden lg:block" alt="DM">
-                    <button onclick="switchTab('about')" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition active bg-white/10 text-sky-400" id="btn-about">Core_Profile</button>
-                    <button onclick="switchTab('projects')" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition" id="btn-projects">Deployment_Projects</button>
-                    <button onclick="switchTab('research')" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition" id="btn-research">AI_Research</button>
-                    <button onclick="switchTab('work')" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition" id="btn-work">Internships</button>
-                    <button onclick="switchTab('terminal')" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition" id="btn-terminal">_Terminal</button>
-                    
-                    <button onclick="executeCommand('drums')" class="w-full text-left px-4 py-2 rounded hover:bg-yellow-500/20 text-yellow-500 transition mt-auto flex items-center gap-2">
+            <div class="flex flex-1 overflow-hidden min-h-0">
+                <!-- Desktop sidebar -->
+                <aside class="hidden md:flex w-20 lg:w-64 border-r border-white/5 bg-black/20 flex-col items-center lg:items-start p-4 gap-4">
+                    <img src="https://github.com/Diwakar-Munagapati.png" class="w-16 h-16 rounded-full border-2 border-sky-500 p-1 mb-2 hidden lg:block" alt="Diwakar Munagapati">
+                    <button data-tab="about" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition bg-white/10 text-sky-400">Core_Profile</button>
+                    <button data-tab="projects" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition">Deployment_Projects</button>
+                    <button data-tab="research" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition">AI_Research</button>
+                    <button data-tab="work" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition">Internships</button>
+                    <button data-tab="terminal" class="nav-btn w-full text-left px-4 py-2 rounded hover:bg-white/5 transition">_Terminal</button>
+                    <button onclick="openBandModal()" class="w-full text-left px-4 py-2 rounded hover:bg-yellow-500/20 text-yellow-500 transition mt-auto flex items-center gap-2">
                         <span class="text-lg">🥁</span> <span class="hidden lg:block text-[10px] uppercase tracking-widest font-bold">The Band</span>
                     </button>
                 </aside>
 
-                <section class="flex-1 overflow-y-auto p-6 lg:p-10" id="content-pane">
-                    <!-- About Tab -->
+                <section class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10" id="content-pane">
+
+                    <!-- About -->
                     <div id="tab-about" class="tab-content space-y-6">
-                        <div class="flex justify-between items-start">
+                        <div class="flex items-center gap-4 md:hidden">
+                            <img src="https://github.com/Diwakar-Munagapati.png" class="w-14 h-14 rounded-full border-2 border-sky-500 p-0.5" alt="Diwakar Munagapati">
+                            <div class="text-sm text-slate-400">Hyderabad, India</div>
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
                             <div>
-                                <h1 class="text-5xl font-bold tracking-tighter">Diwakar <span class="text-sky-400">Munagapati</span></h1>
-                                <p class="text-lg text-slate-400 mt-2">B.Tech Computer Science @ IFHE Hyderabad</p>
+                                <h1 class="text-3xl sm:text-5xl font-bold tracking-tighter">Diwakar <span class="text-sky-400">Munagapati</span></h1>
+                                <p class="text-base sm:text-lg text-slate-400 mt-2">B.Tech Computer Science @ IFHE Hyderabad · May 2027</p>
                             </div>
-                            <div class="text-right hidden md:block">
-                                <div class="text-sky-400 font-bold text-2xl">8.45</div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-widest">Current CGPA</div>
+                            <div class="text-right shrink-0">
+                                <div class="text-sky-400 font-bold text-xl sm:text-2xl">8.36</div>
+                                <div class="text-[10px] text-slate-500 uppercase tracking-widest">CGPA</div>
                             </div>
                         </div>
-                        <p class="text-base text-slate-300 max-w-3xl leading-relaxed">
-                            Passionate <span class="text-white border-b border-sky-500">Systems & Automation Engineer</span> dedicated to engineering efficiency. Experienced in designing automated data pipelines, multi-modal AI frameworks, and secure backend architectures. 
+                        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+                            Full-stack developer and <span class="text-white border-b border-sky-500">ML engineer</span> with four internships, deployed projects and a lead role in multi-modal deep learning research. I build automated data pipelines, secure backends and LLM-powered tools. Long-term goal: software development.
                         </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                             <div class="glass p-5 rounded-xl border-l-4 border-sky-500">
                                 <h3 class="text-sky-400 font-bold mb-3 uppercase text-[10px] tracking-widest">Technical Stack</h3>
-                                <div class="space-y-2 text-xs">
-                                    <p><span class="text-white font-bold">Languages:</span> Python, Java, C++, JavaScript, TypeScript, SQL</p>
-                                    <p><span class="text-white font-bold">Frameworks:</span> React 19, Node.js, Express, EJS, Tailwind</p>
-                                    <p><span class="text-white font-bold">AI/ML:</span> PyTorch, YOLOv8, CNNs, LSTMs, Computer Vision</p>
+                                <div class="space-y-2 text-xs leading-relaxed">
+                                    <p><span class="text-white font-bold">Languages:</span> Python, JavaScript, TypeScript, Java, SQL, C++, C</p>
+                                    <p><span class="text-white font-bold">Frontend:</span> React 19, Vite, Tailwind, EJS</p>
+                                    <p><span class="text-white font-bold">Backend:</span> Node.js, Express, REST, JWT, RBAC</p>
+                                    <p><span class="text-white font-bold">Data:</span> MySQL, MongoDB, Firestore</p>
+                                    <p><span class="text-white font-bold">AI/ML:</span> PyTorch, YOLOv8, CNN, LSTM, GAT, RAG, Claude &amp; Gemini APIs</p>
+                                    <p><span class="text-white font-bold">Cloud/QA:</span> AWS (S3, Auto Scaling), Azure DevOps, Docker, CI/CD</p>
                                 </div>
                             </div>
                             <div class="glass p-5 rounded-xl border-l-4 border-purple-500">
                                 <h3 class="text-purple-400 font-bold mb-3 uppercase text-[10px] tracking-widest">Leadership</h3>
-                                <div class="space-y-2 text-xs">
-                                    <p><span class="text-white font-bold">President:</span> Astitva Club (60+ Member management)</p>
-                                    <p><span class="text-white font-bold">Team Leader:</span> SIH 2025 (Smart India Hackathon)</p>
+                                <div class="space-y-2 text-xs leading-relaxed">
+                                    <p><span class="text-white font-bold">President:</span> Astitva Music Club (500+ members)</p>
+                                    <p><span class="text-white font-bold">Team Leader:</span> Smart India Hackathon 2025 (6 members)</p>
+                                    <p><span class="text-white font-bold">Radio Jockey:</span> Hyderabadi Radio, Aug 2023 – Apr 2024</p>
                                     <p><span class="text-white font-bold">Artist:</span> National Finalist Drummer @ IIM Indore</p>
                                 </div>
                             </div>
                         </div>
+                        <div class="glass p-5 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-green-400 font-bold mb-3 uppercase text-[10px] tracking-widest">Certifications</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Azure AI-900</span>
+                                <span class="tag">Claude Code 101</span>
+                                <span class="tag">AI Fluency</span>
+                                <span class="tag">NASSCOM Data Science Gold</span>
+                                <span class="tag">NASSCOM Azure Security</span>
+                                <span class="tag">IBM Cybersecurity Fundamentals</span>
+                                <span class="tag">Big Data &amp; Hadoop (Infosys)</span>
+                                <span class="tag">CSI Ethical Hacking</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Projects Tab -->
-                    <div id="tab-projects" class="tab-content hidden space-y-8">
-                        <h2 class="text-3xl font-bold">Technical Deployments</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Project 1 -->
-                            <div class="glass p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
+                    <!-- Projects -->
+                    <div id="tab-projects" class="tab-content hidden space-y-6">
+                        <h2 class="text-2xl sm:text-3xl font-bold">Technical Deployments</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+
+                            <!-- NEW: Simpo -->
+                            <div class="glass p-5 sm:p-6 rounded-2xl border border-sky-500/30 hover:border-sky-500/60 transition-all group md:col-span-2">
+                                <div class="flex justify-between items-start mb-4 gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="p-2 bg-amber-500/10 rounded-lg text-amber-400">📦</div>
+                                        <span class="text-[9px] px-2 py-1 rounded-full bg-sky-500/20 text-sky-400 font-bold uppercase tracking-widest">New</span>
+                                    </div>
+                                    <a href="https://github.com/Diwakar-Munagapati/simpo-inventory-sync" target="_blank" rel="noopener" class="text-[10px] text-slate-400 hover:text-sky-400 font-mono">GIT_REPO ↗</a>
+                                </div>
+                                <h3 class="text-lg font-bold group-hover:text-amber-400 transition">Legacy Inventory Sync &amp; Order Portal</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">Forward-deployed-engineering style solution that ingests a messy 500-row legacy supplier CSV into MySQL and reconciles every row into exactly one outcome (300 clean, 80 corrected, 70 merged, 50 rejected). Keeps leading-zero SKUs distinct (<span class="terminal-font text-slate-300">"00124"</span> vs <span class="terminal-font text-slate-300">"124"</span>), gives warehouse staff an exception-resolution queue, and stops last-unit overselling under concurrent orders.</p>
+                                <ul class="text-xs text-slate-400 mt-3 space-y-1.5 leading-relaxed list-disc pl-4">
+                                    <li><span class="text-slate-200">Concurrency:</span> pessimistic row locking (<span class="terminal-font">SELECT … FOR UPDATE</span>) in InnoDB transactions; two simultaneous orders for the last unit deterministically return <span class="terminal-font">201</span> / <span class="terminal-font">409</span>.</li>
+                                    <li><span class="text-slate-200">Verified:</span> <span class="terminal-font">node:test</span> suite checks the 500-row audit balance and the race condition.</li>
+                                    <li><span class="text-slate-200">Engineering log:</span> README documents the rejected <span class="terminal-font">parseInt(sku)</span> approach and the double-counting bug found and fixed. Built with AI-assisted scaffolding, with every decision reviewed.</li>
+                                </ul>
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">Tailwind</span>
+                                </div>
+                            </div>
+
+                            <!-- RAG -->
+                            <div class="glass p-5 sm:p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="p-2 bg-pink-500/10 rounded-lg text-pink-400">🧠</div>
+                                    <a href="https://github.com/Diwakar-Munagapati" target="_blank" rel="noopener" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">GITHUB ↗</a>
+                                </div>
+                                <h3 class="text-lg font-bold group-hover:text-pink-400 transition">Multi-Format RAG Q&amp;A Tool</h3>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Hackathon project (Personal AI Guardian). Ingests text, YouTube links, PDFs and PPTs, chunks the content, retrieves the most relevant chunks per question and has Gemini answer from that material.</p>
+                                <div class="flex flex-wrap gap-2 mt-4"><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">RAG</span></div>
+                            </div>
+
+                            <!-- Placement -->
+                            <div class="glass p-5 sm:p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
                                 <div class="flex justify-between items-start mb-4">
                                     <div class="p-2 bg-sky-500/10 rounded-lg text-sky-400">🌐</div>
-                                    <a href="#" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">GIT_REPO ↗</a>
+                                    <a href="https://placement-portal-nz35.onrender.com" target="_blank" rel="noopener" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">LIVE_SITE ↗</a>
                                 </div>
                                 <h3 class="text-lg font-bold group-hover:text-sky-400 transition">Placement Cell Portal</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Automated the institutional student-recruiter interaction lifecycle using Node.js, Express, and MySQL. Replaced manual spreadsheets with a real-time tracking dashboard.</p>
-                                <div class="flex gap-2 mt-4">
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">Node.js</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">MySQL</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">EJS</span>
-                                </div>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Replaced the manual spreadsheet workflow for campus placements. MySQL schema with SQL triggers feeding a live dashboard, role-based access for student, company and admin, and real-time interview tracking.</p>
+                                <div class="flex flex-wrap gap-2 mt-4"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">RBAC</span><span class="tag">EJS</span></div>
                             </div>
-                            <!-- Project 2 -->
-                            <div class="glass p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div class="p-2 bg-purple-500/10 rounded-lg text-purple-400">🔐</div>
-                                    <a href="#" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">DOCKER_HUB ↗</a>
-                                </div>
-                                <h3 class="text-lg font-bold group-hover:text-purple-400 transition">Full-Stack OTP & Auth API</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Secure, containerized microservice for authentication. Features email OTP verification and JWT session management. Optimized for environment-parity using Docker.</p>
-                                <div class="flex gap-2 mt-4">
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">Docker</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">JWT</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">Redis</span>
-                                </div>
-                            </div>
-                            <!-- Project 3 -->
-                            <div class="glass p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
+
+                            <!-- Surya -->
+                            <div class="glass p-5 sm:p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
                                 <div class="flex justify-between items-start mb-4">
                                     <div class="p-2 bg-green-500/10 rounded-lg text-green-400">⚡</div>
-                                    <a href="#" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">LIVE_DEMO ↗</a>
+                                    <a href="https://diwakar-munagapati.github.io/SuryaConnect/" target="_blank" rel="noopener" class="text-[10px] text-slate-500 hover:text-sky-400 font-mono">LIVE_DEMO ↗</a>
                                 </div>
                                 <h3 class="text-lg font-bold group-hover:text-green-400 transition">Surya-Connect SPA</h3>
-                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Enterprise-grade Single Page Application built on React 19 and TypeScript. Focused on strict type-safety, high-performance state management, and modular components.</p>
-                                <div class="flex gap-2 mt-4">
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">React 19</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">TypeScript</span>
-                                    <span class="text-[8px] px-2 py-1 bg-white/5 rounded border border-white/10 uppercase">Vite</span>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Single-page app on React 19 and TypeScript with strict typing, modular components and global state via Context API and hooks, synced with a REST backend. Deployed on GitHub Pages.</p>
+                                <div class="flex flex-wrap gap-2 mt-4"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span></div>
+                            </div>
+
+                            <!-- OTP -->
+                            <div class="glass p-5 sm:p-6 rounded-2xl border border-white/5 hover:border-sky-500/50 transition-all group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="p-2 bg-purple-500/10 rounded-lg text-purple-400">🔐</div>
+                                    <span class="text-[10px] text-slate-600 font-mono">PRIVATE_REPO 🔒</span>
                                 </div>
+                                <h3 class="text-lg font-bold group-hover:text-purple-400 transition">Full-Stack OTP &amp; Auth API</h3>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">Containerized authentication microservice with email OTP verification and JWT session management, packaged with Docker for environment parity. Code available on request.</p>
+                                <div class="flex flex-wrap gap-2 mt-4"><span class="tag">Docker</span><span class="tag">JWT</span><span class="tag">Redis</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Research Tab -->
-                    <div id="tab-research" class="tab-content hidden space-y-8">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-3xl font-bold">SVF-LSTM Research</h2>
-                            <span class="bg-sky-500/20 text-sky-400 px-3 py-1 rounded-full text-xs font-bold">SOTA ACHIEVED</span>
+                    <!-- Research -->
+                    <div id="tab-research" class="tab-content hidden space-y-6">
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <h2 class="text-2xl sm:text-3xl font-bold">SVF-LSTM Research</h2>
+                            <span class="bg-sky-500/20 text-sky-400 px-3 py-1 rounded-full text-xs font-bold">PAPER IN PREPARATION</span>
                         </div>
-                        <div class="p-6 bg-sky-500/5 border border-sky-500/20 rounded-xl">
-                            <p class="text-slate-300 italic mb-4">"UAV Vehicle Tracking and Trajectory Prediction using Multi-Modal Fusion"</p>
-                            <div class="grid grid-cols-3 gap-6 text-center">
+                        <div class="p-4 sm:p-6 bg-sky-500/5 border border-sky-500/20 rounded-xl">
+                            <p class="text-slate-300 italic mb-4 text-sm sm:text-base">"UAV Vehicle Tracking and Trajectory Prediction using Multi-Modal Fusion"</p>
+                            <div class="grid grid-cols-3 gap-3 sm:gap-6 text-center">
                                 <div>
-                                    <div class="text-4xl font-bold text-sky-400">98%</div>
-                                    <div class="text-[10px] uppercase text-slate-500">Error Reduction</div>
+                                    <div class="text-2xl sm:text-4xl font-bold text-sky-400">21.17 → 0.27</div>
+                                    <div class="text-[10px] uppercase text-slate-500 mt-1">ADE vs LSTM baseline</div>
                                 </div>
                                 <div>
-                                    <div class="text-4xl font-bold text-white">0.27</div>
-                                    <div class="text-[10px] uppercase text-slate-500">ADE Metric</div>
+                                    <div class="text-2xl sm:text-4xl font-bold text-white">3</div>
+                                    <div class="text-[10px] uppercase text-slate-500 mt-1">Fused signals</div>
                                 </div>
                                 <div>
-                                    <div class="text-4xl font-bold text-white">YOLOv8</div>
-                                    <div class="text-[10px] uppercase text-slate-500">Perception Engine</div>
+                                    <div class="text-2xl sm:text-4xl font-bold text-white">YOLOv8</div>
+                                    <div class="text-[10px] uppercase text-slate-500 mt-1">Perception engine</div>
                                 </div>
                             </div>
                         </div>
                         <p class="text-sm leading-relaxed text-slate-400">
-                            Engineered a multi-modal fusion framework that integrates visual, social, and kinematic data. Reduced prediction errors from 21.17 (baseline) to 0.27 by implementing Graph Attention Networks (GAT) within LSTM sequences.
+                            Lead researcher on a multi-modal PyTorch framework that predicts the future paths of multiple vehicles from drone footage. It fuses visual features (YOLOv8), kinematic motion (LSTM) and social interaction between agents (Graph Attention Networks). Result: ADE of 0.27 vs 21.17 for the baseline on VisDrone stress-test trajectories.
                         </p>
+                        <p class="text-sm leading-relaxed text-slate-400">
+                            Also built an automated BoT-SORT pipeline that turns raw aerial video from the VisDrone dataset into clean, structured trajectory data. An IEEE-style paper draft and project report are the main deliverables, supervised by Dr. Santosh Kumar Sahoo.
+                        </p>
+                        <div class="flex flex-wrap gap-2"><span class="tag">PyTorch</span><span class="tag">YOLOv8</span><span class="tag">BoT-SORT</span><span class="tag">GAT</span><span class="tag">LSTM</span><span class="tag">VisDrone</span></div>
                     </div>
 
-                    <!-- Work Tab -->
+                    <!-- Work -->
                     <div id="tab-work" class="tab-content hidden space-y-6">
-                        <h2 class="text-3xl font-bold">Professional Experience</h2>
-                        <div class="space-y-4">
-                            <div class="border-l-2 border-sky-500 pl-6 py-2">
-                                <h4 class="text-lg font-bold">GlideX <span class="text-slate-500 text-sm font-normal">— QA & Systems Intern</span></h4>
-                                <p class="text-sm text-slate-400">Optimized production-ready Flutter exports. Reduced build-failure rates by 12% through rigorous Azure DevOps management.</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold">Professional Experience</h2>
+                        <div class="space-y-5">
+                            <div class="border-l-2 border-sky-500 pl-4 sm:pl-6 py-1">
+                                <h4 class="text-base sm:text-lg font-bold">FlyRank AI <span class="text-sky-400 text-[10px] uppercase tracking-widest ml-1">Current</span></h4>
+                                <p class="text-xs text-slate-500">Machine Learning Engineering Intern · Remote · Jul – Aug 2026</p>
+                                <p class="text-sm text-slate-400 mt-1">Worked with the Claude API and Gemini API in live product workflows; contributed to model evaluation, data pipeline design and iterative experimentation in Python.</p>
                             </div>
-                            <div class="border-l-2 border-slate-700 pl-6 py-2">
-                                <h4 class="text-lg font-bold">WrenchMate <span class="text-slate-500 text-sm font-normal">— Web Development Intern</span></h4>
-                                <p class="text-sm text-slate-400">Architected fashion-social UI with React 19 and Firebase. Managed real-time data persistence for thousands of users.</p>
+                            <div class="border-l-2 border-slate-700 pl-4 sm:pl-6 py-1">
+                                <h4 class="text-base sm:text-lg font-bold">GlideX Tech Solutions</h4>
+                                <p class="text-xs text-slate-500">QA &amp; Testing Intern · Sep – Dec 2025</p>
+                                <p class="text-sm text-slate-400 mt-1">Tested a no-code app builder that exports Flutter APKs. Ran functional and regression tests in an Agile sprint workflow, logged defects in Azure Boards, and tracked 50+ critical bugs through to resolution.</p>
+                            </div>
+                            <div class="border-l-2 border-slate-700 pl-4 sm:pl-6 py-1">
+                                <h4 class="text-base sm:text-lg font-bold">WrenchMate</h4>
+                                <p class="text-xs text-slate-500">Full-Stack Web Development Intern · Remote · Jun – Jul 2025</p>
+                                <p class="text-sm text-slate-400 mt-1">Shipped features to StyldUp, a live social fashion platform: React + Vite frontend components, Firebase Auth/Firestore real-time messaging, REST APIs and MongoDB/MySQL integration.</p>
+                            </div>
+                            <div class="border-l-2 border-slate-700 pl-4 sm:pl-6 py-1">
+                                <h4 class="text-base sm:text-lg font-bold">Remark Skill Education</h4>
+                                <p class="text-xs text-slate-500">Web Development Intern · IIT Hyderabad Mentorship · Jun – Jul 2024</p>
+                                <p class="text-sm text-slate-400 mt-1">Built responsive web apps with HTML, CSS, JavaScript and Node.js; earned a government-certified completion certificate.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Terminal Tab -->
-                    <div id="tab-terminal" class="tab-content hidden h-full flex flex-col">
-                        <div class="bg-black/40 flex-1 p-6 rounded-lg terminal-font text-sm text-green-400 overflow-y-auto" id="terminal-screen">
-                            <div id="term-out"></div>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-sky-400">visitor@diwakar:~$</span>
-                                <input id="term-in" type="text" class="bg-transparent border-none outline-none w-full text-white" autofocus autocomplete="off">
+                    <!-- Terminal -->
+                    <div id="tab-terminal" class="tab-content hidden h-full flex flex-col min-h-[320px]">
+                        <div class="bg-black/40 flex-1 p-4 sm:p-6 rounded-lg terminal-font text-xs sm:text-sm text-green-400 overflow-y-auto" id="terminal-screen" onclick="document.getElementById('term-in').focus()">
+                            <div id="term-out" class="break-words"></div>
+                            <div class="flex gap-2 mt-2 items-center">
+                                <span class="text-sky-400 whitespace-nowrap">visitor@diwakar:~$</span>
+                                <input id="term-in" type="text" class="bg-transparent border-none outline-none w-full text-white min-w-0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input">
                             </div>
                         </div>
                     </div>
                 </section>
             </div>
+
+            <!-- Mobile bottom tab bar -->
+            <div class="md:hidden glass bottom-bar border-x-0 border-b-0 shrink-0">
+                <div class="grid grid-cols-6 text-[10px] text-slate-400">
+                    <button data-tab="about" class="bnav active flex flex-col items-center gap-0.5 py-2"><span class="text-base">👤</span>Profile</button>
+                    <button data-tab="projects" class="bnav flex flex-col items-center gap-0.5 py-2"><span class="text-base">🚀</span>Projects</button>
+                    <button data-tab="research" class="bnav flex flex-col items-center gap-0.5 py-2"><span class="text-base">🔬</span>Research</button>
+                    <button data-tab="work" class="bnav flex flex-col items-center gap-0.5 py-2"><span class="text-base">💼</span>Work</button>
+                    <button data-tab="terminal" class="bnav flex flex-col items-center gap-0.5 py-2"><span class="text-base">⌨️</span>Terminal</button>
+                    <button onclick="openBandModal()" class="flex flex-col items-center gap-0.5 py-2 text-yellow-500"><span class="text-base">🥁</span>Band</button>
+                </div>
+            </div>
         </div>
     </main>
+    </div>
 
-    <div id="band-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <!-- Band modal -->
+    <div id="band-modal" class="fixed inset-0 z-[100] items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeBandModal()"></div>
-        <div class="media-glass w-full max-w-3xl rounded-3xl overflow-hidden relative z-[101] shadow-2xl border border-white/20">
-            <div class="p-5 bg-white/5 border-b border-white/10 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
-                    <span class="text-white font-bold tracking-widest text-[10px] uppercase">The Penniless Bunch | Live Performance</span>
+        <div class="media-glass w-full max-w-2xl max-h-full overflow-y-auto rounded-3xl relative z-[101] shadow-2xl border border-white/20">
+            <div class="p-4 sm:p-5 bg-white/5 border-b border-white/10 flex justify-between items-center gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse shrink-0"></div>
+                    <span class="text-white font-bold tracking-widest text-[10px] uppercase truncate">The Penniless Bunch</span>
                 </div>
-                <button onclick="closeBandModal()" class="text-slate-500 hover:text-white transition font-mono text-sm">CLOSE [ESC]</button>
+                <button onclick="closeBandModal()" class="text-slate-400 hover:text-white transition font-mono text-sm shrink-0">CLOSE ✕</button>
             </div>
-            <div class="p-6">
-                <div class="relative group rounded-2xl overflow-hidden shadow-inner border border-white/10 bg-black">
-                    <div class="aspect-video w-full h-full max-h-[380px]">
-                        <iframe id="band-video" width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
-                    </div>
+            <div class="p-5 sm:p-6">
+                <p class="text-sm text-slate-300 leading-relaxed">I founded the band and play drums. We reached the national finals of a music competition at IIM Indore. Off-stage I serve as President of Astitva Music Club at IFHE, running a 500+ member community.</p>
+                <div id="band-video-wrap" class="hidden mt-5 rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video">
+                    <iframe id="band-video" class="w-full h-full" src="" title="The Penniless Bunch live performance" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <div class="grid grid-cols-3 gap-4 mt-6">
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
                     <div class="h-20 bg-white/5 rounded-xl border border-white/10 flex flex-col items-center justify-center text-center p-2">
                         <span class="text-xs font-bold text-sky-400">IIM Indore</span>
                         <span class="text-[8px] text-slate-500 uppercase mt-1">National Finalist</span>
                     </div>
                     <div class="h-20 bg-white/5 rounded-xl border border-white/10 flex flex-col items-center justify-center text-center p-2">
-                        <span class="text-xs font-bold text-yellow-400">Soft Rock</span>
-                        <span class="text-[8px] text-slate-500 uppercase mt-1">Genre Focus</span>
+                        <span class="text-xs font-bold text-yellow-400">Drums</span>
+                        <span class="text-[8px] text-slate-500 uppercase mt-1">Founder</span>
                     </div>
                     <div class="h-20 bg-white/5 rounded-xl border border-white/10 flex flex-col items-center justify-center text-center p-2">
-                        <span class="text-xs font-bold text-purple-400">Founder</span>
-                        <span class="text-[8px] text-slate-500 uppercase mt-1">Drummer Role</span>
+                        <span class="text-xs font-bold text-purple-400">Astitva</span>
+                        <span class="text-[8px] text-slate-500 uppercase mt-1">Club President</span>
                     </div>
                 </div>
             </div>
@@ -245,29 +342,40 @@
     </div>
 
     <script>
+        // ---- Tabs (sidebar + mobile bottom bar) ----
         function switchTab(tab) {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('bg-white/10', 'text-sky-400'));
             document.getElementById('tab-' + tab).classList.remove('hidden');
-            document.getElementById('btn-' + tab).classList.add('bg-white/10', 'text-sky-400');
-            if(tab === 'terminal') setTimeout(() => document.getElementById('term-in').focus(), 50);
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                const on = b.dataset.tab === tab;
+                b.classList.toggle('bg-white/10', on); b.classList.toggle('text-sky-400', on);
+            });
+            document.querySelectorAll('.bnav').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            document.getElementById('content-pane').scrollTop = 0;
+            // only auto-focus the terminal on desktop so the mobile keyboard doesn't pop up uninvited
+            if (tab === 'terminal' && window.matchMedia('(hover: hover)').matches) setTimeout(() => document.getElementById('term-in').focus(), 50);
         }
+        document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-        setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString(); }, 1000);
+        const clockEl = document.getElementById('clock');
+        setInterval(() => { clockEl.innerText = new Date().toLocaleTimeString(); }, 1000);
 
+        // ---- Background particles (lighter on small screens) ----
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
         function initCanvas() {
             canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            const count = window.innerWidth < 640 ? 35 : 80;
             particles = [];
-            for (let i = 0; i < 80; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5 });
+            for (let i = 0; i < count; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5 });
         }
         function drawParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
             particles.forEach((p, i) => {
                 p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1; if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
                 ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
                     const p2 = particles[j]; const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
@@ -278,41 +386,61 @@
         }
         window.addEventListener('resize', initCanvas); initCanvas(); drawParticles();
 
-        // Terminal
+        // ---- Terminal ----
         const termIn = document.getElementById('term-in');
         const termOut = document.getElementById('term-out');
         const termScreen = document.getElementById('terminal-screen');
         const fileSystem = {
-            'research.txt': 'SVF-LSTM: ADE 0.27, 98% Error Reduction. YOLOv8 + GAT.',
-            'about.txt': 'Diwakar Munagapati. B.Tech CSE IFHE.',
-            'projects/placement_portal.txt': 'Full-stack institutional system for recruitment automation.',
-            'projects/otp_api.txt': 'Containerized JWT/Auth microservice in Docker.',
-            'projects/surya_connect.txt': 'React 19 / TypeScript Enterprise SPA.'
+            'about.txt': 'Diwakar Munagapati. B.Tech CSE, IFHE Hyderabad (May 2027). CGPA 8.36.',
+            'research.txt': 'SVF-LSTM: ADE 21.17 -> 0.27 on VisDrone. YOLOv8 + LSTM + GAT, BoT-SORT pipeline.',
+            'contact.txt': 'munagapati.diwakar2005@gmail.com | +91 9420406588 | github.com/Diwakar-Munagapati',
+            'projects/simpo_inventory_sync.txt': 'Legacy inventory sync + order portal. 500-row CSV reconciliation, leading-zero SKUs, row-locked orders. github.com/Diwakar-Munagapati/simpo-inventory-sync',
+            'projects/rag_qa_tool.txt': 'Multi-format RAG Q&A tool (text/YouTube/PDF/PPT) with Gemini.',
+            'projects/placement_portal.txt': 'Placement cell portal: Node/Express/MySQL, RBAC, SQL triggers.',
+            'projects/otp_api.txt': 'Containerized JWT/OTP auth microservice in Docker (private repo).',
+            'projects/surya_connect.txt': 'React 19 / TypeScript SPA on GitHub Pages.'
         };
-        const neofetchData = `<span class="text-sky-400">  .777777777777777.</span> <span class="text-white font-bold">diwakar@munagapati</span>\n<span class="text-sky-400"> 777..777777777..777</span> -------------------\n<span class="text-sky-400"> 777..777777777..777</span> OS: Diwakar-OS v1.0\n<span class="text-sky-400"> 777..777777777..777</span> Kernel: 8.45-CGPA`;
+        const neofetchData = `<span class="text-sky-400">  .777777777777777.</span> <span class="text-white font-bold">diwakar@munagapati</span>\n<span class="text-sky-400"> 777..777777777..777</span> -------------------\n<span class="text-sky-400"> 777..777777777..777</span> OS: Diwakar-OS v1.1\n<span class="text-sky-400"> 777..777777777..777</span> Kernel: 8.36-CGPA`;
 
-        function printToTerminal(text) { termOut.innerHTML += `<div>${text}</div>`; termScreen.scrollTop = termScreen.scrollHeight; }
+        const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        function printToTerminal(html) { termOut.innerHTML += `<div style="white-space:pre-wrap">${html}</div>`; termScreen.scrollTop = termScreen.scrollHeight; }
         function executeCommand(inputVal) {
             const val = inputVal.trim().toLowerCase();
             const [cmd, ...args] = val.split(' ');
-            printToTerminal(`<span class="text-sky-400">visitor@diwakar:~$</span> <span class="text-white">${val}</span>`);
-            if (cmd === 'help') printToTerminal("Available: ls, cat, neofetch, drums, projects, clear");
-            else if (cmd === 'ls') printToTerminal(Object.keys(fileSystem).join('    '));
+            printToTerminal(`<span class="text-sky-400">visitor@diwakar:~$</span> <span class="text-white">${esc(val)}</span>`);
+            if (cmd === 'help') printToTerminal("Available: ls, cat &lt;file&gt;, neofetch, projects, contact, resume, drums, clear");
+            else if (cmd === 'ls') printToTerminal(Object.keys(fileSystem).join('\n'));
             else if (cmd === 'projects') switchTab('projects');
+            else if (cmd === 'contact') printToTerminal(fileSystem['contact.txt']);
+            else if (cmd === 'resume') { window.open('Diwakar_Munagapati_Resume_v5.pdf', '_blank'); printToTerminal("Opening resume..."); }
             else if (cmd === 'cat') {
                 const f = args[0];
-                if(fileSystem[f]) printToTerminal(fileSystem[f]);
-                else printToTerminal(`cat: ${f || ''}: No such file`);
+                if (fileSystem[f]) printToTerminal(esc(fileSystem[f]));
+                else printToTerminal(`cat: ${esc(f || '')}: No such file`);
             }
             else if (cmd === 'neofetch') printToTerminal(neofetchData);
-            else if (cmd === 'drums') { openBandModal(); printToTerminal("Playing Stage Feed..."); }
+            else if (cmd === 'drums') { openBandModal(); printToTerminal("Opening stage info..."); }
             else if (cmd === 'clear') termOut.innerHTML = '';
-            else if (val !== '') printToTerminal(`Command '${cmd}' not found.`);
+            else if (val !== '') printToTerminal(`Command '${esc(cmd)}' not found. Type 'help'.`);
         }
-        termIn.addEventListener('keypress', (e) => { if (e.key === 'Enter') { executeCommand(termIn.value); termIn.value = ''; } });
-        window.onload = () => { printToTerminal("<span class='text-sky-400 font-bold'>System Ready. Type 'help'.</span>"); }
-        function openBandModal() { document.getElementById('band-modal').style.display = 'flex'; }
-        function closeBandModal() { document.getElementById('band-modal').style.display = 'none'; const iframe = document.getElementById('band-video'); const url = iframe.getAttribute('src'); iframe.setAttribute('src', ''); iframe.setAttribute('src', url); }
+        termIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { executeCommand(termIn.value); termIn.value = ''; } });
+        window.addEventListener('load', () => { printToTerminal("<span class='text-sky-400 font-bold'>System Ready. Type 'help'.</span>"); });
+
+        // ---- Band modal ----
+        // To show a performance video, paste a YouTube video ID below (e.g. 'abc123XYZ'); leave empty to hide the player.
+        const BAND_VIDEO_ID = '';
+        function openBandModal() {
+            document.getElementById('band-modal').style.display = 'flex';
+            if (BAND_VIDEO_ID) {
+                document.getElementById('band-video').src = 'https://www.youtube.com/embed/' + BAND_VIDEO_ID;
+                document.getElementById('band-video-wrap').classList.remove('hidden');
+            }
+        }
+        function closeBandModal() {
+            document.getElementById('band-modal').style.display = 'none';
+            document.getElementById('band-video').src = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBandModal(); });
     </script>
 </body>
 </html>
